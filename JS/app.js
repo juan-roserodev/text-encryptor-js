@@ -57,7 +57,7 @@ function pintar(partes) {
   // Desde aquí el texto cambió: solo lo nuevo se anima.
   let cambio = 0;
   while (cambio < partes.length && anteriores[cambio]?.despues === partes[cambio].despues) cambio++;
-  const escribio = partes.length > anteriores.length;
+  const escribio = document.activeElement === entrada && partes.length > anteriores.length;
 
   // Cada palabra va en su propia caja: así el renglón se parte entre palabras y no entre letras.
   salida.replaceChildren();
