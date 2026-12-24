@@ -59,22 +59,36 @@ function pintar(partes) {
   while (cambio < partes.length && anteriores[cambio]?.despues === partes[cambio].despues) cambio++;
   const escribio = partes.length > anteriores.length;
 
-  salida.replaceChildren(
-    ...partes.map((parte, i) => {
-      if (!parte.vocal) return document.createTextNode(parte.despues);
-      const trozo = document.createElement("mark");
-      trozo.className = `trozo trozo--${parte.vocal}`;
-      if (parte.suelta) trozo.classList.add("trozo--suelta");
-      if (escribio && i >= cambio) trozo.classList.add("trozo--nueva");
-      trozo.textContent = parte.despues;
-      return trozo;
-    })
-  );
+  // Cada palabra va en su propia caja: así el renglón se parte entre palabras y no entre letras.
+  salida.replaceChildren();
+  let palabra = null;
+  partes.forEach((parte, i) => {
+    if (/\s/.test(parte.antes)) {
+      salida.append(parte.despues);
+      palabra = null;
+      return;
+    }
+    if (!palabra) {
+      palabra = document.createElement("span");
+      palabra.className = "palabra";
+      salida.append(palabra);
+    }
+    palabra.append(parte.vocal ? crearTrozo(parte, escribio && i >= cambio) : parte.despues);
+  });
 
   // La vocal grande de arriba responde cuando se escribe una de las suyas.
   const ultima = partes.at(-1);
   if (escribio && ultima?.vocal) saltar(ultima.vocal);
   anteriores = partes;
+}
+
+function crearTrozo(parte, esNuevo) {
+  const trozo = document.createElement("mark");
+  trozo.className = `trozo trozo--${parte.vocal}`;
+  trozo.classList.toggle("trozo--suelta", Boolean(parte.suelta));
+  trozo.classList.toggle("trozo--nueva", esNuevo);
+  trozo.textContent = parte.despues;
+  return trozo;
 }
 
 function saltar(vocal) {

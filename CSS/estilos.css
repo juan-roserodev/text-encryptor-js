@@ -331,6 +331,11 @@ output {
   white-space: pre-wrap;
 }
 
+.palabra {
+  display: inline-block;
+  max-width: 100%;
+}
+
 /* Cada código, con el color de su vocal */
 .trozo {
   display: inline-block;
