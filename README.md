@@ -1,82 +1,65 @@
-# Encriptador de texto · JavaScript
+# Encriptador: disfraza las vocales
 
-Aplicación web que **cifra y descifra mensajes** con un conjunto de reglas de sustitución, construida con HTML, CSS y JavaScript puro (sin librerías). Fue mi solución al **Challenge Encriptador de Texto** del programa **Oracle Next Education (ONE) + Alura**.
+Escribe un mensaje y cada vocal se cambia por un código: `gato` queda como `gaitober`. Se manda por WhatsApp y quien tenga la clave lo vuelve a leer.
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
-[![GitHub Pages](https://img.shields.io/github/deployments/juan-roserodev/text-encryptor-js/github-pages?label=GitHub%20Pages&logo=githubpages)](https://juan-roserodev.github.io/text-encryptor-js/)
+**[Probarlo](https://juan-roserodev.github.io/text-encryptor-js/)**
+
+[![Pruebas](https://github.com/juan-roserodev/text-encryptor-js/actions/workflows/pruebas.yml/badge.svg)](https://github.com/juan-roserodev/text-encryptor-js/actions/workflows/pruebas.yml)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green?style=flat)](LICENSE)
 
-### 🔗 [Ver demo en vivo](https://juan-roserodev.github.io/text-encryptor-js/)
+![El encriptador: cinco vocales de colores y un mensaje ya encriptado](docs/captura.png)
 
-![Captura del encriptador de texto](docs/captura.png)
+Fue mi solución al **reto Encriptador de Texto** de Oracle Next Education (ONE) y Alura. En diciembre de 2026 rehíce la interfaz y el cifrado.
 
----
+## La clave
 
-## 🎯 Descripción
-
-El reto consistía en practicar lógica de programación y manipulación del DOM: recibir un texto, transformarlo con reglas fijas y mostrar el resultado con una interfaz clara y responsive.
-
-**Reglas de cifrado**
-
-| Letra | Se reemplaza por |
+| Vocal | Código |
 |---|---|
+| `a` | `ai` |
 | `e` | `enter` |
 | `i` | `imes` |
-| `a` | `ai` |
 | `o` | `ober` |
 | `u` | `ufat` |
 
-Ejemplo: `gato` → `gaitober`
+Cada vocal tiene un color, y ese mismo color aparece en el mensaje. Los códigos se pueden cambiar para acordar una clave propia con alguien.
 
-## ✨ Características
+## Qué tiene
 
-- Cifrado y descifrado con un clic.
-- **Validación de entrada:** solo acepta letras minúsculas sin acentos y avisa al usuario si el texto no cumple.
-- Botón para **copiar el resultado** al portapapeles (Clipboard API).
-- Botón para limpiar y volver al estado inicial.
-- Página de instrucciones y diseño adaptable a móvil, tablet y escritorio.
+- Encripta y desencripta mientras se escribe.
+- Acepta mayúsculas, tildes, números, signos y emojis. La primera versión solo aceptaba minúsculas sin acentos.
+- Avisa si el mensaje pegado ya está encriptado o si a alguna vocal le falta su código.
+- Copia el resultado o lo abre en WhatsApp.
+- Funciona con teclado y lector de pantalla, y respeta la opción de reducir movimiento.
 
-## 🛠️ Stack tecnológico
+## Cómo está hecho
 
-- **HTML5** semántico
-- **CSS3** (Flexbox, media queries)
-- **JavaScript (ES6)**: eventos, manipulación del DOM, expresiones regulares y Clipboard API
-
-## 🗂️ Estructura
+HTML, CSS y JavaScript, sin librerías.
 
 ```
-text-encryptor-js/
-├── index.html              # Interfaz principal
-├── HTML/instrucciones.html # Página de instrucciones
-├── CSS/styles.css
-├── JS/app.js               # Lógica de cifrado, validación y eventos
-└── IMG/
+index.html
+CSS/estilos.css
+JS/cifrado.js    encriptar y desencriptar, sin tocar la pantalla
+JS/app.js        lee, pinta el resultado y maneja los botones
+pruebas/         pruebas del cifrado
 ```
 
-## 🚀 Uso local
+**Qué cambió en la lógica.** Antes encadenaba cinco `replace`, uno por vocal, y el orden importaba: si la `e` iba después de la `i`, el `imes` recién puesto se volvía a cambiar. Ahora el texto se recorre una sola vez, letra por letra. Para desencriptar se aprovecha que todos los códigos empiezan por su vocal: al encontrar una, ya se sabe cuántas letras hay que saltar.
 
-No necesita instalación ni dependencias:
+## Correrlo
+
+Se abre `index.html` en el navegador. Para las pruebas:
 
 ```bash
-git clone https://github.com/juan-roserodev/text-encryptor-js.git
-cd text-encryptor-js
+node --test
 ```
 
-Abre `index.html` en el navegador (o usa la extensión *Live Server* de VS Code).
+Una de ellas encripta y desencripta 2.000 mensajes al azar y revisa que todos vuelvan iguales.
 
-## ✅ Buenas prácticas aplicadas
+> Es un juego de palabras, no seguridad de verdad. No sirve para guardar contraseñas.
 
-- Separación de estructura (HTML), presentación (CSS) y comportamiento (JS).
-- Validación del texto antes de procesarlo, con mensajes claros para el usuario.
-- Resultado mostrado con `innerText`, de modo que el texto ingresado no se interpreta como HTML.
-- Funciones pequeñas y con un solo propósito (`encriptarTexto`, `desencriptarTexto`, `validarTexto`).
+## Autor
 
-## 👤 Autor
+**Juan David Rosero Reyes**, desarrollador web full stack en Cali.
+[Portafolio](https://juan-roserodev.github.io/) | [LinkedIn](https://www.linkedin.com/in/juan-roserodev) | [juan.rosero21@hotmail.com](mailto:juan.rosero21@hotmail.com)
 
-**Juan David Rosero Reyes** · Desarrollador web full stack
-
-[![Portafolio](https://img.shields.io/badge/Portafolio-juan--roserodev.github.io-0A66C2?style=flat&logo=githubpages&logoColor=white)](https://juan-roserodev.github.io/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-juan--roserodev-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/juan-roserodev)
-[![Email](https://img.shields.io/badge/Email-juan.rosero21%40hotmail.com-0078D4?style=flat&logo=microsoftoutlook&logoColor=white)](mailto:juan.rosero21@hotmail.com)
+Código con [licencia MIT](LICENSE). Las fuentes Unbounded y Figtree tienen licencia SIL Open Font; están en `FUENTES/`.
