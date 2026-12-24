@@ -1,0 +1,490 @@
+/*
+  Cinco vocales, cinco colores. El color de cada vocal es el mismo
+  en la clave de arriba y en el mensaje: así se ve la regla sin explicarla.
+*/
+
+@font-face {
+  font-family: "Unbounded";
+  src: url("../FUENTES/unbounded.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("../FUENTES/figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+:root {
+  --lila: #c9b8ff;
+  --tinta: #17112b;
+  --blanco: #ffffff;
+
+  --a: #ff6257;
+  --e: #ffc83d;
+  --i: #3fdc97;
+  --o: #62adff;
+  --u: #ff92d6;
+
+  --titulo: "Unbounded", system-ui, sans-serif;
+  --texto: "Figtree", system-ui, sans-serif;
+  --margen: clamp(16px, 3.4vw, 52px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--lila);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+p,
+ul,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 4px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pagina {
+  max-width: 1560px;
+  margin: 0 auto;
+}
+
+/* ---------- Título ---------- */
+
+.titulo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 27rem);
+  gap: 16px 48px;
+  align-items: end;
+  padding: clamp(28px, 4.4vh, 52px) var(--margen) clamp(22px, 3.4vh, 40px);
+}
+
+h1 {
+  font-family: var(--titulo);
+  font-size: clamp(2.05rem, 4.5vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* ---------- La clave ---------- */
+
+.clave__vocales {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.vocal {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 2px;
+  height: clamp(150px, 31vh, 340px);
+  padding: 0 4px clamp(10px, 1.6vw, 22px);
+  background: var(--color);
+  overflow: hidden;
+}
+
+.vocal[data-vocal="a"] {
+  --color: var(--a);
+}
+.vocal[data-vocal="e"] {
+  --color: var(--e);
+}
+.vocal[data-vocal="i"] {
+  --color: var(--i);
+}
+.vocal[data-vocal="o"] {
+  --color: var(--o);
+}
+.vocal[data-vocal="u"] {
+  --color: var(--u);
+}
+
+.vocal__letra {
+  font-family: var(--titulo);
+  font-size: clamp(3.9rem, min(14.5vw, 22vh), 15rem);
+  font-weight: 900;
+  line-height: 0.86;
+}
+
+.vocal__letra--salta {
+  animation: saltar 0.32s ease-out;
+}
+
+@keyframes saltar {
+  40% {
+    transform: translateY(-9%) scale(1.05);
+  }
+}
+
+.vocal__regla {
+  display: flex;
+  align-items: baseline;
+  max-width: 100%;
+  font-size: clamp(1.0625rem, 2.1vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: text;
+}
+
+.vocal__regla b {
+  font-weight: 700;
+}
+
+/* El campo mide lo que mide su código: se lee "enter" y no "e [nter   ]" */
+.vocal__codigo {
+  --letras: 1;
+  width: calc(var(--letras) * 0.62em + 0.3em); /* por si el navegador no conoce field-sizing */
+  min-width: 0.7em;
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid var(--tinta);
+  border-radius: 0;
+  background: none;
+  font-weight: 700;
+}
+
+@supports (field-sizing: content) {
+  .vocal__codigo {
+    field-sizing: content;
+    width: auto;
+  }
+}
+
+.vocal__codigo:focus {
+  outline: none;
+  background: var(--blanco);
+}
+
+.clave__nota {
+  padding: 12px var(--margen) 0;
+}
+
+.enlace {
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* ---------- El taller ---------- */
+
+.taller {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: clamp(24px, 3.6vh, 44px) var(--margen) 40px;
+}
+
+.modo {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0;
+  justify-self: start;
+  background: var(--blanco);
+}
+
+.modo label {
+  position: relative;
+  cursor: pointer;
+}
+
+.modo input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.modo span {
+  display: block;
+  padding: 13px clamp(18px, 2.4vw, 30px);
+  font-family: var(--titulo);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.modo input:checked + span {
+  background: var(--tinta);
+  color: var(--blanco);
+}
+
+.modo input:focus-visible + span {
+  outline: 4px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+.hoja {
+  display: flex;
+  flex-direction: column;
+  min-height: 270px;
+  padding: clamp(18px, 2vw, 28px);
+}
+
+.hoja > label,
+.hoja h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.hoja--entrada {
+  background: var(--blanco);
+}
+
+.hoja--salida {
+  background: var(--tinta);
+  color: var(--blanco);
+}
+
+.hoja--salida :focus-visible {
+  outline-color: var(--e);
+}
+
+textarea,
+output {
+  flex: 1;
+  width: 100%;
+  margin: 10px 0 18px;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.5;
+}
+
+textarea {
+  padding: 0;
+  border: 0;
+  background: none;
+  resize: vertical;
+}
+
+textarea:focus {
+  outline: none;
+}
+
+.hoja--entrada:focus-within {
+  outline: 4px solid var(--tinta);
+  outline-offset: 0;
+}
+
+textarea::placeholder {
+  color: #5d5673;
+  opacity: 1;
+}
+
+output {
+  display: block;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* Cada código, con el color de su vocal */
+.trozo {
+  display: inline-block;
+  padding: 0 0.1em;
+  background: var(--color);
+  color: var(--tinta);
+  font-weight: 700;
+  line-height: 1.24;
+}
+
+.trozo--a {
+  --color: var(--a);
+}
+.trozo--e {
+  --color: var(--e);
+}
+.trozo--i {
+  --color: var(--i);
+}
+.trozo--o {
+  --color: var(--o);
+}
+.trozo--u {
+  --color: var(--u);
+}
+
+/* Vocal sin código: borde punteado, para que no dependa solo del color */
+.trozo--suelta {
+  background: none;
+  color: var(--blanco);
+  border-bottom: 3px dashed var(--color);
+}
+
+.trozo--nueva {
+  animation: abrir 0.24s ease-out;
+}
+
+@keyframes abrir {
+  from {
+    clip-path: inset(0 72% 0 0);
+    transform: translateY(-0.18em);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.hoja__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.boton {
+  display: inline-grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 8px 22px;
+  border: 3px solid var(--e);
+  background: var(--e);
+  color: var(--tinta);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton:hover:not(:disabled) {
+  background: var(--blanco);
+  border-color: var(--blanco);
+}
+
+.boton:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.boton--linea {
+  background: none;
+  border-color: var(--blanco);
+  color: var(--blanco);
+}
+
+.boton--linea:hover {
+  color: var(--tinta);
+}
+
+.boton--claro {
+  background: none;
+  border-color: var(--tinta);
+}
+
+.boton--claro:hover:not(:disabled) {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--blanco);
+}
+
+.aviso {
+  grid-column: 1 / -1;
+  min-height: 2em;
+  font-weight: 600;
+}
+
+/* ---------- Pie ---------- */
+
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 48px;
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 24px var(--margen) 44px;
+  font-size: 1rem;
+}
+
+/* ---------- Celular y pantallas bajas ---------- */
+
+@media (max-width: 760px) {
+  .titulo,
+  .taller {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vocal {
+    height: 138px;
+  }
+
+  .modo {
+    justify-self: stretch;
+  }
+
+  .modo label {
+    flex: 1;
+    text-align: center;
+  }
+
+  .modo span {
+    padding-inline: 8px;
+    font-size: 1rem;
+  }
+
+  .hoja {
+    min-height: 220px;
+  }
+
+  .boton {
+    padding-inline: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

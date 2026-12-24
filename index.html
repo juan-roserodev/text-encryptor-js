@@ -1,76 +1,94 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <!-- Meta tags -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Título de la página -->
-    <title>Challenge text encryptor</title>
-
-    <!-- Favicon -->
-    <link rel="icon" href="IMG/Favicon.png" sizes="512x512" type="image/png">
-
-    <!-- Links -->
-    <link rel="stylesheet" href="CSS/styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
-        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encriptador: disfraza las vocales de tu mensaje</title>
+  <meta name="description" content="Escribe un mensaje y cada vocal se cambia por un código. Mándalo por WhatsApp y quien tenga la clave lo lee.">
+  <meta name="theme-color" content="#c9b8ff">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Encriptador: disfraza las vocales de tu mensaje">
+  <meta property="og:description" content="Cada vocal se cambia por un código. Quien tenga la clave lo lee.">
+  <meta property="og:url" content="https://juan-roserodev.github.io/text-encryptor-js/">
+  <meta property="og:image" content="https://juan-roserodev.github.io/text-encryptor-js/docs/compartir.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="preload" href="FUENTES/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="CSS/estilos.css">
+  <script src="JS/cifrado.js" defer></script>
+  <script src="JS/app.js" defer></script>
 </head>
-
 <body>
-    <!-- Cabecera de la página -->
-    <header class="cabecera-pagina">
-        <nav class="cabecera-menu">
-            <a class="menu-link" href="index.html"><i class="fa-solid fa-house" style="color: #f6f6f6;"></i> Home</a>
-            <!-- Enlace al inicio con ícono -->
-            <a class="menu-link" href="HTML/instrucciones.html"><i class="fa-solid fa-list" style="color: #f6f6f6;"></i>
-                Instructions</a> <!-- Enlace a las instrucciones con ícono -->
-        </nav>
+  <main class="pagina">
+    <header class="titulo">
+      <h1>Disfraza las vocales</h1>
+      <p>Cada vocal se cambia por un código y el resto queda igual. Quien tenga la clave puede leer el mensaje.</p>
     </header>
 
-    <!-- Contenido principal de la página -->
-    <main class="container-main">
-        <section class="container-section">
-            <!-- Área de entrada de texto -->
-            <div class="container-entrada">
-                <textarea id="input-texto" class="input-texto-entrada"
-                    placeholder="Ingrese el texto aquí..."></textarea>
-                <!-- Botones de acción -->
-                <span><i id="exclamacion" class="fa-solid fa-exclamation" style="color: #f6f6f6;"></i> Apenas letras
-                    minúsculas y sin acento.</span>
-                <div class="container-acciones">
-                    <button id="btn-encriptar" class="btn-encriptar-1">Encriptar</button>
-                    <button id="btn-desencriptar" class="btn-desencriptar-2">Desencriptar</button>
-                    <button id="btn-limpiar" class="btn-limpiar-3">Limpiar</button>
-                </div>
-            </div>
+    <!-- La clave: cinco vocales, cada una con su código editable -->
+    <section class="clave" aria-labelledby="titulo-clave">
+      <h2 class="oculto" id="titulo-clave">La clave</h2>
+      <ul class="clave__vocales">
+        <li class="vocal" data-vocal="a">
+          <span class="vocal__letra" aria-hidden="true">a</span>
+          <label class="vocal__regla"><span class="oculto">Código de la a: empieza por a y sigue con</span><b aria-hidden="true">a</b><input class="vocal__codigo" data-para="a" maxlength="6" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        </li>
+        <li class="vocal" data-vocal="e">
+          <span class="vocal__letra" aria-hidden="true">e</span>
+          <label class="vocal__regla"><span class="oculto">Código de la e: empieza por e y sigue con</span><b aria-hidden="true">e</b><input class="vocal__codigo" data-para="e" maxlength="6" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        </li>
+        <li class="vocal" data-vocal="i">
+          <span class="vocal__letra" aria-hidden="true">i</span>
+          <label class="vocal__regla"><span class="oculto">Código de la i: empieza por i y sigue con</span><b aria-hidden="true">i</b><input class="vocal__codigo" data-para="i" maxlength="6" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        </li>
+        <li class="vocal" data-vocal="o">
+          <span class="vocal__letra" aria-hidden="true">o</span>
+          <label class="vocal__regla"><span class="oculto">Código de la o: empieza por o y sigue con</span><b aria-hidden="true">o</b><input class="vocal__codigo" data-para="o" maxlength="6" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        </li>
+        <li class="vocal" data-vocal="u">
+          <span class="vocal__letra" aria-hidden="true">u</span>
+          <label class="vocal__regla"><span class="oculto">Código de la u: empieza por u y sigue con</span><b aria-hidden="true">u</b><input class="vocal__codigo" data-para="u" maxlength="6" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        </li>
+      </ul>
+      <p class="clave__nota">Esta es la clave. Puedes cambiar los códigos y acordar los tuyos con alguien.
+        <button type="button" class="enlace" id="restaurar" hidden>Volver a la clave original</button>
+      </p>
+    </section>
 
-            <!-- Área de resultado y botón de copiar -->
-            <div class="container-resultado">
-                <div id="output-texto" class="output-texto-salida">
-                    <span id="palabra-encryptada" class="palabra-encriptada"></span>
-                    <img class="img-output" src="IMG/Image-section-Gray_&_R-T.png" alt="image">
-                    <h3 class="title-output">Ningún mensaje fue encontrado</h3>
-                    <p class="parrafo-output">Ingresa el texto que desees encriptar o desencriptar.</p>
-                    <button id="btn-copiar" class="btn-copiar-output">Copiar</button>
-                </div>
-            </div>
-        </section>
-    </main>
+    <section class="taller" aria-label="Encriptar o desencriptar un mensaje">
+      <fieldset class="modo">
+        <legend class="oculto">¿Qué quieres hacer?</legend>
+        <label><input type="radio" name="modo" value="encriptar" checked><span>Encriptar</span></label>
+        <label><input type="radio" name="modo" value="desencriptar"><span>Desencriptar</span></label>
+      </fieldset>
 
-    <!-- Pie de página -->
-    <footer class="pie-de-pagina">
-        <a class="pie-pagina-link" href="https://www.linkedin.com/in/juan-roserodev" target="_blank"><i
-                class="fa-brands fa-linkedin" style="color: #f6f6f6;"></i> LinkedIn</a>
-        <p class="parrafo-parrafo">© Desarrollado por Juan David Rosero Reyes</p>
-        <a class="pie-pagina-link" href="https://github.com/juan-roserodev" target="_blank"><i class="fa-brands fa-github"
-                style="color: #f6f6f6;"></i> Github</a>
-    </footer>
+      <div class="hoja hoja--entrada">
+        <label for="entrada" id="etiqueta-entrada">Tu mensaje</label>
+        <textarea id="entrada" rows="4" spellcheck="false">Nos vemos a las cinco en el Pascual</textarea>
+        <div class="hoja__botones">
+          <button type="button" class="boton boton--claro" id="limpiar">Limpiar</button>
+        </div>
+      </div>
 
-    <!-- Scripts -->
-    <script src="JS/app.js"></script> <!-- Enlace al archivo JavaScript personalizado -->
+      <div class="hoja hoja--salida">
+        <h2 id="titulo-salida">Así queda</h2>
+        <output id="salida" for="entrada" aria-live="off"></output>
+        <div class="hoja__botones">
+          <button type="button" class="boton" id="copiar">Copiar</button>
+          <a class="boton boton--linea" id="whatsapp" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        </div>
+      </div>
+
+      <p class="aviso" role="status"><span id="aviso"></span>
+        <button type="button" class="enlace" id="sugerencia" hidden>Desencriptarlo</button>
+      </p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Es un juego de palabras, no seguridad de verdad: no lo uses para contraseñas.</p>
+    <p>Nació como reto de Oracle Next Education y Alura. Hecho por <a href="https://juan-roserodev.github.io/">Juan David Rosero</a>, y <a href="https://github.com/juan-roserodev/text-encryptor-js">el código está en GitHub</a>.</p>
+  </footer>
 </body>
-
 </html>
