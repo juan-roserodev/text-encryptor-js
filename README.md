@@ -78,5 +78,5 @@ Abre `index.html` en el navegador (o usa la extensión *Live Server* de VS Code)
 **Juan David Rosero Reyes** · Desarrollador web full stack
 
 [![Portafolio](https://img.shields.io/badge/Portafolio-juan--roserodev.github.io-0A66C2?style=flat&logo=githubpages&logoColor=white)](https://juan-roserodev.github.io/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-david--reyes--dev-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/david-reyes-dev)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-juan--roserodev-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/juan-roserodev)
 [![Email](https://img.shields.io/badge/Email-juan.rosero21%40hotmail.com-0078D4?style=flat&logo=microsoftoutlook&logoColor=white)](mailto:juan.rosero21@hotmail.com)
