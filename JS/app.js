@@ -9,7 +9,10 @@ const aviso = document.getElementById("aviso");
 const sugerencia = document.getElementById("sugerencia");
 const restaurar = document.getElementById("restaurar");
 const whatsapp = document.getElementById("whatsapp");
-const codigos = [...document.querySelectorAll(".vocal__codigo")];
+const sobre = document.getElementById("sobre");
+const original = document.getElementById("original");
+const trasluz = document.getElementById("trasluz");
+const codigos = [...document.querySelectorAll("[data-para]")];
 
 let clave = leerClave();
 let anteriores = [];
@@ -36,21 +39,71 @@ function guardarClave() {
   }
 }
 
+/* Lo que dice la pantalla en cada modo */
+const TEXTOS = {
+  encriptar: {
+    entrada: "Tu mensaje",
+    ejemplo: "Escribe algo con vocales",
+    salida: "Así queda",
+    vacio: "Aquí sale tu mensaje en clave.",
+    cuenta: ["vocal cambiada", "vocales cambiadas"],
+  },
+  desencriptar: {
+    entrada: "El mensaje que te llegó",
+    ejemplo: "Pégalo aquí",
+    salida: "Esto decía",
+    vacio: "Aquí sale lo que decía el mensaje.",
+    cuenta: ["vocal en clave", "vocales en clave"],
+  },
+};
+
 function actualizar() {
   const encriptando = modo() === "encriptar";
   const partes = encriptando ? encriptar(entrada.value, clave) : desencriptar(entrada.value, clave);
-
-  pintar(partes);
-  document.getElementById("titulo-salida").textContent = encriptando ? "Así queda" : "Esto decía";
-  document.getElementById("etiqueta-entrada").textContent = encriptando ? "Tu mensaje" : "El mensaje encriptado";
-  entrada.placeholder = encriptando ? "Escribe algo con vocales" : "Pega aquí el mensaje que recibiste";
-
+  const resultado = unir(partes);
   const vacio = entrada.value.trim() === "";
+
+  if (hayLuz()) ponerLuz(false);
+  sobre.classList.toggle("sobre--abierto", !encriptando);
+  sobre.classList.toggle("sobre--largo", resultado.length > 120);
+  rotular(partes);
+  pintar(partes);
+
   document.getElementById("copiar").disabled = vacio;
-  whatsapp.toggleAttribute("hidden", vacio || !encriptando);
-  whatsapp.href = `https://wa.me/?text=${encodeURIComponent(unir(partes))}`;
+  trasluz.hidden = !encriptando;
+  trasluz.disabled = vacio;
+  whatsapp.hidden = vacio || !encriptando;
+  whatsapp.href = `https://wa.me/?text=${encodeURIComponent(`${resultado}\n\nLéelo aquí: ${enlaceCon(resultado)}`)}`;
 
   avisar(partes, encriptando, vacio);
+}
+
+function rotular(partes) {
+  const textos = TEXTOS[modo()];
+  const cuantas = partes.filter((parte) => parte.vocal && !parte.suelta).length;
+
+  document.getElementById("etiqueta-entrada").textContent = textos.entrada;
+  entrada.placeholder = textos.ejemplo;
+  document.getElementById("titulo-salida").textContent = textos.salida;
+  salida.dataset.vacio = textos.vacio;
+  document.getElementById("cuantas").textContent = cuantas;
+  document.getElementById("cuantas-texto").textContent = textos.cuenta[cuantas === 1 ? 0 : 1];
+  document.getElementById("remite").textContent = `Clave: ${Object.values(clave).join(", ")}`;
+}
+
+/* ---------- El trasluz ---------- */
+
+/* Con la luz detrás se lee la carta que va adentro: el mensaje como se escribió. */
+function ponerLuz(prendida) {
+  sobre.classList.toggle("sobre--luz", prendida);
+  original.textContent = prendida ? entrada.value : "";
+  document.getElementById("titulo-salida").textContent = prendida ? "Al trasluz" : TEXTOS.encriptar.salida;
+  salida.ariaHidden = prendida ? "true" : null;
+  trasluz.querySelector("span").textContent = prendida ? "Volver a la clave" : "Ver al trasluz";
+}
+
+function hayLuz() {
+  return sobre.classList.contains("sobre--luz");
 }
 
 function pintar(partes) {
@@ -76,7 +129,7 @@ function pintar(partes) {
     palabra.append(parte.vocal ? crearTrozo(parte, escribio && i >= cambio) : parte.despues);
   });
 
-  // La vocal grande de arriba responde cuando se escribe una de las suyas.
+  // La estampilla responde cuando se escribe una de sus vocales.
   const ultima = partes.at(-1);
   if (escribio && ultima?.vocal) saltar(ultima.vocal);
   anteriores = partes;
@@ -92,10 +145,10 @@ function crearTrozo(parte, esNuevo) {
 }
 
 function saltar(vocal) {
-  const letra = document.querySelector(`[data-vocal="${vocal}"] .vocal__letra`);
-  letra.classList.remove("vocal__letra--salta");
+  const letra = document.querySelector(`[data-vocal="${vocal}"] .estampilla__letra`);
+  letra.classList.remove("estampilla__letra--salta");
   void letra.offsetWidth; // obliga al navegador a reiniciar la animación
-  letra.classList.add("vocal__letra--salta");
+  letra.classList.add("estampilla__letra--salta");
 }
 
 function avisar(partes, encriptando, vacio) {
@@ -152,6 +205,14 @@ restaurar.addEventListener("click", () => {
 /* ---------- Botones ---------- */
 
 entrada.addEventListener("input", actualizar);
+trasluz.addEventListener("click", () => ponerLuz(!hayLuz()));
+
+document.getElementById("frases").addEventListener("click", (evento) => {
+  if (evento.target.tagName !== "BUTTON") return;
+  document.querySelector('input[value="encriptar"]').checked = true;
+  entrada.value = evento.target.textContent;
+  actualizar();
+});
 
 document.querySelectorAll('input[name="modo"]').forEach((radio) => {
   radio.addEventListener("change", () => {
@@ -184,5 +245,18 @@ document.getElementById("copiar").addEventListener("click", async (evento) => {
   setTimeout(() => (boton.textContent = "Copiar"), 1800);
 });
 
+/* ---------- Al abrir ---------- */
+
+/* Quien recibe el enlace por WhatsApp llega con el mensaje puesto y listo para leer. */
+function abrirEnlace() {
+  const mensaje = mensajeDelEnlace(location.hash);
+  if (!mensaje) return;
+  document.querySelector('input[value="desencriptar"]').checked = true;
+  entrada.value = mensaje;
+  actualizar();
+}
+
+window.addEventListener("hashchange", abrirEnlace);
 mostrarClave();
 actualizar();
+abrirEnlace();
